@@ -1,0 +1,98 @@
+[
+  {
+    "messageType": "MT103",
+    "rules": [
+      {
+        "ruleId": 3001,
+        "conditions": [
+          {
+            "field": "entryPoint",
+            "operator": "==",
+            "value": "GTA_ENT_MP_PAGOS"
+          }
+        ],
+        "actions": [
+          {
+            "action": "translate",
+            "auto": true,
+            "translateID": "002",
+            "ubication": "path/file.txt",
+            "onSuccess": "continue",
+            "onFailure": "stop",
+            "onSuccessCallBack": "",
+            "onFailureCallBack": ""
+          },
+          {
+            "action": "validate",
+            "auto": true,
+            "ubication": "path/file.txt",
+            "onSuccess": "continue",
+            "onFailure": "stop"
+          },
+          {
+            "action": "route",
+            "auto": true,
+            "ubication": "GTA_SAL_SAA_PAGOS_MX",
+            "onSuccess": "continue",
+            "onFailure": "stop"
+          },
+          {
+            "action": "semantic",
+            "auto": true,
+            "semanticID": "008",
+            "ubication": "path/file.txt",
+            "onSuccess": "continue",
+            "onFailure": "stop",
+            "onFailureCallBack": "notifyFailure"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "messageType": "pacs.008",
+    "rules": [
+      {
+        "ruleId": 3001,
+        "conditions": [
+          { "field": "entryPoint", "operator": "==", "value": "GTA_ENT_SAA" }
+        ],
+        "actions": [
+          {
+            "action": "translate",
+            "auto": true,
+            "translateID": "001",
+            "ubication": "path/file.txt",
+            "onSuccess": "continue",
+            "onFailure": "stop",
+            "onSuccessCallBack": "",
+            "onFailureCallBack": ""
+          },
+          {
+            "action": "validate",
+            "auto": true,
+            "ubication": "path/file.txt",
+            "onSuccess": "continue",
+            "onFailure": "stop"
+          },
+          {
+            "action": "route",
+            "auto": true,
+            "ubication": "GTA_SAL_MP",
+            "onSuccess": "continue",
+            "onFailure": "stop"
+          },
+          {
+            "action": "semantic",
+            "auto": true,
+            "semanticID": "008",
+            "ubication": "path/file.txt",
+            "onSuccess": "continue",
+            "onFailure": "stop",
+            "onFailureCallBack": "notifyFailure"
+          }
+        ]
+      }
+    ]
+  }
+]
